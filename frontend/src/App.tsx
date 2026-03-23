@@ -110,7 +110,7 @@ function App() {
 
   const connectWallet = async () => {
     try {
-      const { address } = await StellarWalletsKit.getAddress();
+      const { address } = await StellarWalletsKit.authModal();
       setPubKey(address);
       addToast('success', 'Wallet Connected');
       // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -1,7 +1,10 @@
 import { rpc, TransactionBuilder, Networks, xdr, scValToNative, nativeToScVal, Contract, Account } from '@stellar/stellar-sdk';
 import { StellarWalletsKit } from '@creit.tech/stellar-wallets-kit';
 import { Networks as KitNetworks } from '@creit.tech/stellar-wallets-kit';
-import { FreighterModule, FREIGHTER_ID } from '@creit.tech/stellar-wallets-kit/modules/freighter';
+import { FreighterModule } from '@creit.tech/stellar-wallets-kit/modules/freighter';
+import { AlbedoModule } from '@creit.tech/stellar-wallets-kit/modules/albedo';
+import { xBullModule } from '@creit.tech/stellar-wallets-kit/modules/xbull';
+import { LobstrModule } from '@creit.tech/stellar-wallets-kit/modules/lobstr';
 
 export const CONTRACT_ID = 'CC2E7LS7AKEFX2SJQ6I5FHY6BWAGVJCDT6KCSZJFNLSIUOHLPB5EINWA';
 export const NETWORK = Networks.TESTNET;
@@ -10,8 +13,12 @@ export const HORIZON_URL = 'https://horizon-testnet.stellar.org';
 
 StellarWalletsKit.init({
     network: KitNetworks.TESTNET,
-    selectedWalletId: FREIGHTER_ID,
-    modules: [new FreighterModule()],
+    modules: [
+        new FreighterModule(),
+        new AlbedoModule(),
+        new xBullModule(),
+        new LobstrModule()
+    ],
 });
 
 export const sorobanServer = new rpc.Server(RPC_URL);
