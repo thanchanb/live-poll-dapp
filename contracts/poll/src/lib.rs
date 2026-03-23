@@ -14,12 +14,14 @@ impl LivePollContract {
     pub fn vote(env: Env, voter: Address, option: u32) {
         voter.require_auth();
         
-        // Ensure voter hasn't voted yet
-        let has_voted: bool = env.storage().persistent().has(&voter);
+        let key = (voter.clone(), option);
+        
+        // Ensure voter hasn't voted for this specific option yet
+        let has_voted: bool = env.storage().persistent().has(&key);
         assert!(!has_voted, "Already voted");
         
-        // Save voter record
-        env.storage().persistent().set(&voter, &true);
+        // Save voter record for this option
+        env.storage().persistent().set(&key, &true);
         
         // Update tally
         let mut tally: Map<u32, u32> = env.storage().instance().get(&symbol_short!("tally")).unwrap_or_else(|| Map::new(&env));

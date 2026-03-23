@@ -6,7 +6,7 @@ import { AlbedoModule } from '@creit.tech/stellar-wallets-kit/modules/albedo';
 import { xBullModule } from '@creit.tech/stellar-wallets-kit/modules/xbull';
 import { LobstrModule } from '@creit.tech/stellar-wallets-kit/modules/lobstr';
 
-export const CONTRACT_ID = 'CC2E7LS7AKEFX2SJQ6I5FHY6BWAGVJCDT6KCSZJFNLSIUOHLPB5EINWA';
+export const CONTRACT_ID = 'CBYOJFDJL6VTUDDRDK33FOF2PX5SJUO27EAA4OK5JPQIVWAIQG36RIXE';
 export const NETWORK = Networks.TESTNET;
 export const RPC_URL = 'https://soroban-testnet.stellar.org/';
 export const HORIZON_URL = 'https://horizon-testnet.stellar.org';
