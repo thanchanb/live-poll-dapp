@@ -73,6 +73,10 @@ export async function getTally(): Promise<Record<number, number>> {
             nativeVal.forEach((entry: any) => {
                 tally[Number(entry.key || entry[0])] = Number(entry.val || entry.value || entry[1]);
             });
+        } else if (typeof nativeVal === 'object' && nativeVal !== null) {
+            for (const key in nativeVal) {
+                tally[Number(key)] = Number(nativeVal[key]);
+            }
         }
         return tally;
     }

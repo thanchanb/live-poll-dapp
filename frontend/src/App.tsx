@@ -163,8 +163,8 @@ function App() {
         addToast('error', 'User rejected the transaction');
       }
       // Handle error 3: Smart contract trap (Already voted) or insufficient balance
-      else if (errStr.toLowerCase().includes('already voted')) {
-        addToast('error', 'You have already voted in this poll.');
+      else if (errStr.toLowerCase().includes('already voted') || errStr.toLowerCase().includes('unreachablecodereached')) {
+        addToast('error', 'You have already voted in this poll. Each account can only vote once.');
       }
       else if (errStr.toLowerCase().includes('insufficient')) {
         addToast('error', 'Insufficient balance to cover fees.');
