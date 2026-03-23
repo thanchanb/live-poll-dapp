@@ -34,7 +34,7 @@ function App() {
         const initTally = await getTally();
         if (active) updateTallyState(initTally);
       } catch (err) {
-        console.error("Failed to fetch initial tally", err);
+        // Init tally error gracefully ignored
       }
     };
     loadInitialData();
@@ -53,7 +53,7 @@ function App() {
 
         poller();
       } catch (e) {
-        console.error("Polling setup error", e);
+        // Polling error ignored
       }
     }
 
@@ -81,7 +81,7 @@ function App() {
           }
         }
       } catch (err) {
-        console.error("Error polling events", err);
+        // Polling error ignored
       }
       pollTimer = setTimeout(poller, 3000);
     };
@@ -115,7 +115,6 @@ function App() {
       addToast('success', 'Wallet Connected');
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
-      console.error(error);
       // Handle error 1: Wallet not found / installed
       if ((error.message && error.message.toLowerCase().includes('install')) || (error.message && error.message.toLowerCase().includes('not found'))) {
         addToast('error', 'Freighter Wallet not found. Please install the extension.');
@@ -156,7 +155,6 @@ function App() {
       }
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
-      console.error(error);
       const errStr = String(error);
       // Handle error 2: User rejected request
       if (errStr.toLowerCase().includes('reject')) {

@@ -43,7 +43,7 @@ export async function fetchContractEvents(startLedger: number) {
         });
         return response.events;
     } catch (err) {
-        console.error("Error fetching events", err);
+        // Polling error ignored natively
         return [];
     }
 }
