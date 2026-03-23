@@ -96,8 +96,12 @@ function App() {
   }, []);
 
   const updateTallyState = (data: Record<number, number>) => {
-    setTally(prev => ({ ...prev, ...data }));
-    setTotalVotes(Object.values(data).reduce((acc, v) => acc + v, 0));
+    setTally(prev => {
+      const next = { ...prev, ...data };
+      const total = Object.values(next).reduce((acc, v) => acc + (Number(v) || 0), 0);
+      setTotalVotes(total);
+      return next;
+    });
   };
 
   const addToast = (type: 'success' | 'error' | 'info', message: string, hash?: string) => {

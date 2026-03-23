@@ -65,18 +65,23 @@ export async function getTally(): Promise<Record<number, number>> {
         const val = response.result.retval;
         const nativeVal = scValToNative(val);
         const tally: Record<number, number> = {};
+
         if (nativeVal instanceof Map) {
-            for (const [key, value] of nativeVal.entries()) {
+            nativeVal.forEach((value, key) => {
                 tally[Number(key)] = Number(value);
-            }
+            });
         } else if (Array.isArray(nativeVal)) {
             nativeVal.forEach((entry: any) => {
-                tally[Number(entry.key || entry[0])] = Number(entry.val || entry.value || entry[1]);
+                const k = entry.key !== undefined ? entry.key : entry[0];
+                const v = entry.val !== undefined ? entry.val : (entry.value !== undefined ? entry.value : entry[1]);
+                if (k !== undefined && v !== undefined) {
+                    tally[Number(k)] = Number(v);
+                }
             });
         } else if (typeof nativeVal === 'object' && nativeVal !== null) {
-            for (const key in nativeVal) {
-                tally[Number(key)] = Number(nativeVal[key]);
-            }
+            Object.entries(nativeVal).forEach(([key, value]) => {
+                tally[Number(key)] = Number(value);
+            });
         }
         return tally;
     }

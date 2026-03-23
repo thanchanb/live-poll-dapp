@@ -24,7 +24,7 @@ This application demonstrates how to build a Live Poll application on the Stella
 - **Deployed contract address:** `CBYOJFDJL6VTUDDRDK33FOF2PX5SJUO27EAA4OK5JPQIVWAIQG36RIXE`
 - **Network:** Stellar Testnet
 - **Transaction hash of a contract call:** `e5a872d57a4a3c4ce5a65584885bbefefb4e6f69348bf164e6ddac111755c156` (verifiable on Stellar Explorer)
-- **Screenshot:** *Please attach a screenshot here showing the wallet options available from the StellarWalletsKit auth modal when clicking "Connect Wallet" on the UI.* 
+- **![alt text](<Screenshot 2026-03-23 at 3.02.33 PM.png>):** *Please attach a screenshot here showing the wallet options available from the StellarWalletsKit auth modal when clicking "Connect Wallet" on the UI.* 
 
 ## Running the Application
 
